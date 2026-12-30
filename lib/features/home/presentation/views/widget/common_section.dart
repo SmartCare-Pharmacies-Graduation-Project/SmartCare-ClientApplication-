@@ -1,0 +1,59 @@
+import 'package:smartcare/core/app_strings.dart';
+import 'package:flutter/material.dart';
+
+class BestSellerSection extends StatelessWidget {
+  final String title;
+  final List<Widget> items;
+  final VoidCallback? onViewAllTap;
+
+  const BestSellerSection({
+    super.key,
+    required this.title,
+    required this.items,
+    this.onViewAllTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final viewAllStyle = Theme.of(
+      context,
+    ).textTheme.bodyMedium?.copyWith(color: Colors.black54);
+    final titlestyle = Theme.of(
+      context,
+    ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold, fontSize: 20);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(
+            left: 12.0,
+            right: 12.0,
+            top: 16.0,
+            bottom: 8.0,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [TrText(title, style: titlestyle)],
+          ),
+        ),
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+          child: GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: items.length,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
+              childAspectRatio: .65,
+            ),
+            itemBuilder: (context, index) => items[index],
+          ),
+        ),
+      ],
+    );
+  }
+}

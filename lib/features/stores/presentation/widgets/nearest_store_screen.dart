@@ -1,0 +1,85 @@
+import 'package:smartcare/core/app_theme.dart';
+import 'package:smartcare/core/app_strings.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:smartcare/features/Orders/data/models/store_model.dart';
+
+import 'package:smartcare/features/stores/presentation/bloc/store_bloc.dart';
+import 'package:smartcare/features/stores/presentation/bloc/store_event.dart';
+import 'package:smartcare/features/stores/presentation/widgets/store_card.dart';
+
+class NearestStoreScreen extends StatelessWidget {
+  final StoreModel store;
+
+  const NearestStoreScreen({super.key, required this.store});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const TrText("Nearest Store"),
+        centerTitle: true,
+        elevation: 2,
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TrText(
+              "We've found the nearest store to your location",
+              style: theme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              textAlign: TextAlign.center,
+            ),
+
+            const SizedBox(height: 20),
+
+            // Premium card container
+            Container(
+              decoration: BoxDecoration(
+                color: Palette.surface,
+                borderRadius: BorderRadius.circular(14),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 16,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 4),
+                    color: Colors.black.withOpacity(0.1),
+                  ),
+                ],
+              ),
+              child: StoreCard(store: store),
+            ),
+
+            const Spacer(),
+
+            ElevatedButton.icon(
+              icon: const Icon(Icons.refresh),
+              label: const TrText("Show All Stores"),
+              onPressed: () {
+                context.read<StoreBloc>().add(FetchStoresEvent());
+                Navigator.pop(context); // return to previous screen
+              },
+              style: ElevatedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 10),
+
+            TextButton(
+              child: const TrText("Cancel", style: TextStyle(fontSize: 16)),
+              onPressed: () => Navigator.pop(context),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
