@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:smartcare/core/app_settings.dart';
 
 const _ar = <String, String>{
+  'Continue shopping': 'متابعة التسوق',
+  'Go to cart': 'اذهب إلى السلة',
+  'Directions': 'الاتجاهات',
   'Method': 'الطريقة',
   'Options': 'الخيارات',
   'Review': 'المراجعة',

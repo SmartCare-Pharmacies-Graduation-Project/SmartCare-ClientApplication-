@@ -1,3 +1,4 @@
+import 'package:smartcare/core/widget/cart_feedback.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smartcare/core/app_strings.dart';
@@ -54,13 +55,14 @@ class _BrowseScreenState extends State<BrowseScreen> {
       }
       if (selected != null) {
         final key = companies ? 'CompanyId' : 'CategoryId';
-        final json = await api.get('api/Products/$key?$key=$selected&pageNumber=$page&pageSize=10', null);
+        final json = await api.get('api/Products/$key?$key=$selected&pageNumber=$page&pageSize=20', null);
         if (current != request) return;
         products = [...products, ...json['data']['items'] ?? []];
         more = json['data']['hasNext'] == true;
       }
     } catch (e) {
       error = e;
+      if (next) page--;
     }
     if (mounted && current == request) setState(() => loading = false);
   }
@@ -105,22 +107,22 @@ class _BrowseScreenState extends State<BrowseScreen> {
             ]),
           ),
           Expanded(
-            child: error != null
+            child: error != null && products.isEmpty
                 ? ErrorView(error)
                 : products.isEmpty
                     ? Center(child: loading ? const CircularProgressIndicator() : const TrText('No products found'))
-                    : GridView.builder(
+                    : NotificationListener<ScrollNotification>(
+                        onNotification: (n) {
+                          if (n.metrics.extentAfter < 600 && more && !loading) load(next: true);
+                          return false;
+                        },
+                        child: GridView.builder(
                         padding: const EdgeInsets.fromLTRB(12, 4, 12, 100),
                         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                             maxCrossAxisExtent: 220, childAspectRatio: .65),
-                        itemCount: products.length + (more ? 1 : 0),
+                        itemCount: products.length + (loading ? 1 : 0),
                         itemBuilder: (context, i) {
-                          if (i == products.length) {
-                            return IconButton(
-                              onPressed: loading ? null : () => load(next: true),
-                              icon: const Icon(Icons.expand_more, size: 40),
-                            );
-                          }
+                          if (i == products.length) return const Center(child: CircularProgressIndicator());
                           final p = products[i];
                           final id = '${p['productId']}';
                           return ProductCard(
@@ -131,11 +133,11 @@ class _BrowseScreenState extends State<BrowseScreen> {
                                 MaterialPageRoute(builder: (_) => DetailsScreen(Productid: id))),
                             onAdd: () {
                               final cart = context.read<CartCubit>();
-                              cart.PutItem(RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
+                              addToCart(context, RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
                             },
                           );
                         },
-                      ),
+                      )),
           ),
         ]),
       );

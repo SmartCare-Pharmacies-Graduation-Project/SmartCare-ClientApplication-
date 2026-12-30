@@ -1,3 +1,4 @@
+import 'package:smartcare/core/widget/cart_feedback.dart';
 import 'package:smartcare/core/app_settings.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,7 @@ class FavouritesScreen extends StatelessWidget {
                         MaterialPageRoute(builder: (_) => DetailsScreen(Productid: id))),
                     onAdd: () {
                       final cart = context.read<CartCubit>();
-                      cart.PutItem(RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
+                      addToCart(context, RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
                     },
                     onRemove: () async {
                       final list = context.read<DisplayFavoutieCubit>();

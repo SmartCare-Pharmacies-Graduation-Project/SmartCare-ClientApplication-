@@ -1,3 +1,4 @@
+import 'package:smartcare/features/products/presentation/view/browse_screen.dart';
 import 'package:smartcare/core/widget/error_view.dart';
 import 'package:smartcare/core/app_theme.dart';
 import 'package:smartcare/core/app_strings.dart';
@@ -64,7 +65,7 @@ class Company extends StatelessWidget {
                       style: TextStyle(
                         fontSize: screenWidth * 0.05,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF083F2D),
+                        color: Palette.ink,
                       ),
                     ),
                   ),
@@ -73,7 +74,7 @@ class Company extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (context) => CompanyWithProductsScreen(),
+                          builder: (context) => const BrowseScreen(companies: true),
                         ),
                       );
                     },
@@ -105,7 +106,7 @@ class Company extends StatelessWidget {
                   itemBuilder: (context, index) {
                     final company = companies[index];
 
-                    return Column(
+                    return InkWell(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => BrowseScreen(companies: true, id: '${company.id}'))), child: Column(
                       children: [
                         Container(
                           height: itemHeight,
@@ -160,7 +161,7 @@ class Company extends StatelessWidget {
                           ),
                         ),
                       ],
-                    );
+                    ));
                   },
                 ),
               ),
