@@ -2,6 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:smartcare/core/app_settings.dart';
 
 const _ar = <String, String>{
+  'Method': 'الطريقة',
+  'Options': 'الخيارات',
+  'Review': 'المراجعة',
+  'Continue': 'متابعة',
+  'No options available': 'لا توجد خيارات متاحة',
+  'Place order': 'تأكيد الطلب',
+  'Refresh status': 'تحديث الحالة',
+  'Pay soon: items are reserved for a limited time': 'ادفع قريبًا: المنتجات محجوزة لفترة محدودة',
   'Male': 'ذكر',
   'Female': 'أنثى',
   'Self Use': 'استخدام شخصي',
