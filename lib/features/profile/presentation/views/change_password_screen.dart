@@ -7,6 +7,7 @@ import 'package:smartcare/core/api/dio_consumer.dart';
 import 'package:smartcare/core/widget/error_view.dart';
 import 'package:smartcare/features/profile/data/repo/profile_repoimplemtation.dart';
 import 'package:smartcare/features/profile/presentation/Cubits/profile/profilecubit.dart';
+import 'package:smartcare/features/profile/presentation/Cubits/profile/profilestate.dart';
 import 'package:smartcare/features/profile/data/Model/input_model/change_password_request.dart';
 import 'package:smartcare/features/auth/presentation/login/veiws/login_screen.dart';
 
