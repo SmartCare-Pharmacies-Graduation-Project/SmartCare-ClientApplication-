@@ -8,6 +8,12 @@ class Profiledata {
   ErrorsBag? errorsBag;
   Data? data;
 
+  String? get profileImageUrl => data?.profileImageUrl;
+  String? get firstName => data?.firstName;
+  String? get lastName => data?.lastName;
+  String? get email => data?.email;
+  String? get phoneNumber => data?.phoneNumber;
+
   Profiledata({
     this.statusCode,
     this.succeeded,
