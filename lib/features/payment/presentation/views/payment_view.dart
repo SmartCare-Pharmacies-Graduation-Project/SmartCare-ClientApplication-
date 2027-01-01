@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:flutter_stripe/flutter_stripe.dart' hide Card;
 import 'package:smartcare/core/api/dio_consumer.dart';
 import 'package:smartcare/core/app_strings.dart';
 import 'package:smartcare/core/widget/error_view.dart';

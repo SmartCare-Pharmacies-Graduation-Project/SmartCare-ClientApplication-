@@ -27,8 +27,8 @@ class ProfileScreen extends StatelessWidget {
             if (state is! Profilloading) Future.microtask(context.read<Profilecubit>().fetchProfiledata);
             return const Center(child: CircularProgressIndicator());
           }
-          final user = state.model;
-          final url = user.profileImageUrl ?? '';
+          final user = state.model.data;
+          final url = user?.profileImageUrl ?? '';
           return Column(children: [
             CircleAvatar(
               radius: 48,
@@ -36,9 +36,9 @@ class ProfileScreen extends StatelessWidget {
               child: url.isEmpty ? const Icon(Icons.person, size: 48) : null,
             ),
             const SizedBox(height: 8),
-            Text('${user.firstName ?? ''} ${user.lastName ?? ''}', style: Theme.of(context).textTheme.titleLarge),
-            Text(user.email ?? ''),
-            Text(user.phoneNumber ?? ''),
+            Text('${user?.firstName ?? ''} ${user?.lastName ?? ''}', style: Theme.of(context).textTheme.titleLarge),
+            Text(user?.email ?? ''),
+            Text(user?.phoneNumber ?? ''),
           ]);
         }),
         const SizedBox(height: 16),
