@@ -1,3 +1,4 @@
+import 'package:smartcare/core/widget/cart_feedback.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smartcare/core/app_settings.dart';
 import 'package:smartcare/features/cart/presentation/cubit/cart/cart_cubit.dart';
@@ -76,7 +77,7 @@ class ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Map p = model.toJson();
+    final Map p = model is Map ? model : model.toJson();
     final id = '${p['productId'] ?? p['id']}';
     final arabic = AppSettings.instance.locale.languageCode == 'ar';
     return ProductCard(
@@ -91,7 +92,7 @@ class ProductTile extends StatelessWidget {
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetailsScreen(Productid: id))),
       onAdd: () {
         final cart = context.read<CartCubit>();
-        cart.PutItem(RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
+        addToCart(context, RequestAddItemModel(cartId: cart.cartId, productId: id, quantity: 1));
       },
     );
   }

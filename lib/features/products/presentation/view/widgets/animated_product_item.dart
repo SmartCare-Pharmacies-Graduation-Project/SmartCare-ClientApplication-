@@ -1,3 +1,4 @@
+import 'package:smartcare/core/widget/cart_feedback.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -56,7 +57,7 @@ class _AnimatedProductItemState extends State<AnimatedProductItem> {
                     onAdd: () {
                       final cubit = context.read<CartCubit>();
                       final cartId = cubit.cartId ?? '';
-                      cubit.PutItem(
+                      addToCart(context, 
                         RequestAddItemModel(
                           cartId: cartId,
                           productId: widget.product.productId,

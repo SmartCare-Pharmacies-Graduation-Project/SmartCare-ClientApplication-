@@ -1,3 +1,5 @@
+import 'package:smartcare/features/home/presentation/views/widget/people_also_buy.dart';
+import 'package:smartcare/core/widget/cart_feedback.dart';
 import 'package:smartcare/core/app_theme.dart';
 import 'package:smartcare/core/widget/error_view.dart';
 import 'package:smartcare/core/app_strings.dart';
@@ -112,6 +114,7 @@ class ProductDetails extends StatelessWidget {
           const SizedBox(height: 5),
           Divider(thickness: 0.5),
           SimilarProductsSection(),
+          PeopleAlsoBuy(productId: detialsProductModel.data!.productId!),
           const SizedBox(height: 10),
           ActionButton(
             title: "Check Availability in Store",
@@ -154,7 +157,7 @@ class ProductDetails extends StatelessWidget {
               onPressed: () {
                 final cubit = context.read<CartCubit>();
                 final cartId = cubit.cartId ?? '';
-                cubit.PutItem(
+                addToCart(context, 
                   RequestAddItemModel(
                     cartId: cartId,
                     productId: detialsProductModel.data?.productId,

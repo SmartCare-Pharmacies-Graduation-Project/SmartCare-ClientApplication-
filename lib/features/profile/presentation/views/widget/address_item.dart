@@ -1,3 +1,4 @@
+import 'package:smartcare/core/app_theme.dart';
 import 'package:smartcare/core/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,7 +46,7 @@ class AddressItem extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          color: AppColors.secondaryLightColor,
+          color: Palette.surface,
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
