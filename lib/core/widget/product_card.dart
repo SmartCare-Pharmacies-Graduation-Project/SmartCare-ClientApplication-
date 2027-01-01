@@ -77,7 +77,7 @@ class ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Map p = model.toJson();
+    final Map p = model is Map ? model : model.toJson();
     final id = '${p['productId'] ?? p['id']}';
     final arabic = AppSettings.instance.locale.languageCode == 'ar';
     return ProductCard(

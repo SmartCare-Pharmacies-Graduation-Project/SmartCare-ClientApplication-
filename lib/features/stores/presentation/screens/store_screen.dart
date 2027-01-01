@@ -21,7 +21,10 @@ class StoreScreen extends StatelessWidget {
             ..add(FetchStoresEvent()),
       child: Scaffold(
         body: storeBody(textTheme: textTheme),
-        floatingActionButton: const NearestStoreFAB(),
+        floatingActionButton: const Padding(
+          padding: EdgeInsets.only(bottom: 90), // clear the floating nav bar
+          child: NearestStoreFAB(),
+        ),
       ),
     );
   }

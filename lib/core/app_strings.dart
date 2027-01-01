@@ -2,6 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:smartcare/core/app_settings.dart';
 
 const _ar = <String, String>{
+  'Order confirmed': 'تم تأكيد الطلب',
+  'Done': 'تم',
+  'Finish the payment, then check its status': 'أكمل الدفع ثم تحقق من حالته',
+  'Card': 'بطاقة',
+  'Visa or Mastercard': 'فيزا أو ماستركارد',
+  'Mobile wallet': 'محفظة المحمول',
+  'Vodafone Cash and similar': 'فودافون كاش وما يشابهها',
+  'Cash': 'نقدًا',
+  'Pay on delivery or at the pharmacy': 'ادفع عند الاستلام أو في الصيدلية',
+  'People also buy': 'يشتري الناس أيضًا',
   'Continue shopping': 'متابعة التسوق',
   'Go to cart': 'اذهب إلى السلة',
   'Directions': 'الاتجاهات',
