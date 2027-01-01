@@ -1,7 +1,7 @@
 import 'package:smartcare/core/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:smartcare/core/app_color.dart';
-import 'package:smartcare/features/profile/presentation/views/widget/User_Info.dart';
+import 'package:smartcare/features/profile/presentation/views/widget/user_info.dart';
 
 class TopSection extends StatelessWidget {
   const TopSection({super.key});
